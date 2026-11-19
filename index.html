@@ -1,0 +1,2121 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Научный навигатор — платформа научных мероприятий колледжа">
+
+    <meta name="theme-color" content="#2563eb">
+
+    <title>Научный навигатор</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================================
+     АВТОРИЗАЦИЯ
+========================================= -->
+
+<section class="auth-screen" id="authScreen">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <div class="auth-logo-icon">Н</div>
+
+            <h1>Научный навигатор</h1>
+
+            <p>Платформа научных мероприятий колледжа</p>
+        </div>
+
+
+        <!-- ВХОД -->
+
+        <div class="auth-panel" id="loginPanel">
+
+            <h2>Добро пожаловать!</h2>
+
+            <p class="auth-description">
+                Войдите в свою учётную запись
+            </p>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">
+                    Электронная почта
+                </label>
+
+                <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Введите email"
+                        autocomplete="email"
+                        required
+                >
+
+                <label for="loginPassword">
+                    Пароль
+                </label>
+
+                <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Введите пароль"
+                        autocomplete="current-password"
+                        required
+                >
+
+                <button type="submit" class="auth-button">
+                    Войти
+                </button>
+
+            </form>
+
+            <button
+                    type="button"
+                    class="auth-link"
+                    data-auth-view="reset"
+            >
+                Забыли пароль?
+            </button>
+
+            <div class="auth-switch">
+
+                Нет аккаунта?
+
+                <button
+                        type="button"
+                        class="auth-link"
+                        data-auth-view="register"
+                >
+                    Зарегистрироваться
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- РЕГИСТРАЦИЯ -->
+
+        <div class="auth-panel hidden" id="registerPanel">
+
+            <h2>Регистрация студента</h2>
+
+            <p class="auth-description">
+                Создайте личную учётную запись
+            </p>
+
+            <form id="registerForm">
+
+                <label for="registerFullName">
+                    ФИО
+                </label>
+
+                <input
+                        type="text"
+                        id="registerFullName"
+                        placeholder="Иванов Иван Иванович"
+                        autocomplete="name"
+                        required
+                >
+
+                <label for="registerEmail">
+                    Электронная почта
+                </label>
+
+                <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Введите email"
+                        autocomplete="email"
+                        required
+                >
+
+                <label for="registerGroup">
+                    Учебная группа
+                </label>
+
+                <input
+                        type="text"
+                        id="registerGroup"
+                        placeholder="Например, ИСП-21"
+                        required
+                >
+
+                <label for="registerSpecialty">
+                    Специальность
+                </label>
+
+                <input
+                        type="text"
+                        id="registerSpecialty"
+                        placeholder="Введите специальность"
+                        required
+                >
+
+                <label for="registerPassword">
+                    Пароль
+                </label>
+
+                <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Минимум 6 символов"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                >
+
+                <label for="registerPasswordConfirm">
+                    Повторите пароль
+                </label>
+
+                <input
+                        type="password"
+                        id="registerPasswordConfirm"
+                        placeholder="Повторите пароль"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                >
+
+                <button type="submit" class="auth-button">
+                    Зарегистрироваться
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+
+                Уже есть аккаунт?
+
+                <button
+                        type="button"
+                        class="auth-link"
+                        data-auth-view="login"
+                >
+                    Войти
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ВОССТАНОВЛЕНИЕ ПАРОЛЯ -->
+
+        <div class="auth-panel hidden" id="resetPanel">
+
+            <h2>Восстановление пароля</h2>
+
+            <p class="auth-description">
+                Укажите электронную почту,
+                на которую зарегистрирован аккаунт.
+            </p>
+
+            <form id="resetForm">
+
+                <label for="resetEmail">
+                    Электронная почта
+                </label>
+
+                <input
+                        type="email"
+                        id="resetEmail"
+                        placeholder="Введите email"
+                        autocomplete="email"
+                        required
+                >
+
+                <button type="submit" class="auth-button">
+                    Отправить ссылку
+                </button>
+
+            </form>
+
+            <button
+                    type="button"
+                    class="auth-link"
+                    data-auth-view="login"
+            >
+                Вернуться ко входу
+            </button>
+
+        </div>
+
+
+        <!-- СООБЩЕНИЯ АВТОРИЗАЦИИ -->
+
+        <div
+                class="auth-message hidden"
+                id="authMessage"
+                role="status"
+                aria-live="polite"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     ОСНОВНОЕ ПРИЛОЖЕНИЕ
+========================================= -->
+
+<div class="app-container hidden" id="appShell">
+
+
+    <!-- БОКОВАЯ ПАНЕЛЬ -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">Н</div>
+
+            <div>
+                <h2>Научный</h2>
+                <span>Навигатор</span>
+            </div>
+
+        </div>
+
+
+        <!-- НАВИГАЦИЯ -->
+
+        <nav class="navigation">
+
+            <p class="nav-label">МЕНЮ</p>
+
+            <a
+                    href="#"
+                    class="nav-link active"
+                    data-page="Главная"
+            >
+                <span>⌂</span>
+                Главная
+            </a>
+
+            <a
+                    href="#"
+                    class="nav-link"
+                    data-page="Мероприятия"
+            >
+                <span>▤</span>
+                Мероприятия
+            </a>
+
+            <!-- УПРАВЛЕНИЕ МЕРОПРИЯТИЯМИ -->
+
+            <a
+                    href="#"
+                    class="nav-link hidden"
+                    id="manageEventsNavLink"
+                    data-page="Управление мероприятиями"
+            >
+                <span>✎</span>
+                Управление мероприятиями
+            </a>
+
+            <a
+                    href="#"
+                    class="nav-link"
+                    data-page="Мои заявки"
+            >
+                <span>▣</span>
+                Мои заявки
+            </a>
+
+            <a
+                    href="#"
+                    class="nav-link"
+                    data-page="Мой профиль"
+            >
+                <span>♙</span>
+                Мой профиль
+            </a>
+
+            <a
+                    href="#"
+                    class="nav-link"
+                    data-page="Уведомления"
+            >
+                <span>♧</span>
+                Уведомления
+            </a>
+
+            <a
+                    href="#"
+                    class="nav-link"
+                    data-page="Помощь"
+            >
+                <span>?
+                </span>
+                Помощь
+            </a>
+
+
+            <!-- АДМИНИСТРИРОВАНИЕ -->
+
+            <div class="admin-nav-divider"></div>
+
+            <a
+                    href="#"
+                    class="nav-link hidden"
+                    id="adminNavLink"
+                    data-page="Администрирование"
+            >
+                <span>🛡️</span>
+                Администрирование
+            </a>
+
+        </nav>
+
+
+        <!-- ПОЛЬЗОВАТЕЛЬ -->
+
+        <div class="sidebar-footer">
+
+            <div class="user-avatar" id="sidebarAvatar">
+                С
+            </div>
+
+            <div class="user-info">
+
+                <strong id="sidebarUserName">
+                    Пользователь
+                </strong>
+
+                <span id="sidebarUserRole">
+                    Студент
+                </span>
+
+            </div>
+
+            <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                    title="Выйти из аккаунта"
+            >
+                Выйти
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+
+    <main class="main-content">
+
+
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+
+        <header class="topbar">
+
+            <button
+                    class="menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Открыть меню"
+            >
+                ☰
+            </button>
+
+            <div>
+
+                <h2 id="pageTitle">
+                    Главная
+                </h2>
+
+                <p>
+                    Платформа научных мероприятий колледжа
+                </p>
+
+            </div>
+
+            <div class="topbar-status">
+
+                <span class="status-dot"></span>
+
+                Система активна
+
+            </div>
+
+        </header>
+
+
+        <!-- СОДЕРЖИМОЕ СТРАНИЦ -->
+
+        <div class="content-area">
+
+
+            <!-- =================================
+                 ГЛАВНАЯ
+            ================================== -->
+
+            <section
+                    class="page-section"
+                    id="dashboardPage"
+            >
+
+                <div class="welcome-block">
+
+                    <div>
+
+                        <span class="welcome-label">
+                            ЛИЧНЫЙ КАБИНЕТ
+                        </span>
+
+                        <h1>
+                            Добро пожаловать!
+                        </h1>
+
+                        <p>
+                            Здесь вы можете находить научные мероприятия,
+                            подавать заявки и отслеживать их рассмотрение.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-icon">
+                        🎓
+                    </div>
+
+                </div>
+
+
+                <!-- СТАТИСТИКА -->
+
+                <div class="statistics-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            ▤
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Мероприятий
+                            </span>
+
+                            <h2 id="dashboardEventsCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ▣
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Мои заявки
+                            </span>
+
+                            <h2 id="dashboardApplicationsCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            ◷
+                        </div>
+
+                        <div>
+
+                            <span>
+                                На рассмотрении
+                            </span>
+
+                            <h2 id="dashboardPendingCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Допущено
+                            </span>
+
+                            <h2 id="dashboardApprovedCount">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- БЛИЖАЙШИЕ МЕРОПРИЯТИЯ -->
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Ближайшие мероприятия
+                        </h2>
+
+                        <p>
+                            Актуальные научные события колледжа
+                        </p>
+
+                    </div>
+
+                    <button
+                            type="button"
+                            class="text-button"
+                            data-page="Мероприятия"
+                    >
+                        Все мероприятия →
+                    </button>
+
+                </div>
+
+
+                <div
+                        class="dashboard-events"
+                        id="dashboardEvents"
+                >
+
+                    <p class="empty-message">
+                        Загрузка мероприятий...
+                    </p>
+
+                </div>
+
+
+                <!-- БЫСТРЫЙ ДОСТУП -->
+
+                <div class="quick-access">
+
+                    <h2>
+                        Быстрый доступ
+                    </h2>
+
+                    <div class="quick-grid">
+
+                        <button
+                                type="button"
+                                data-page="Мероприятия"
+                        >
+
+                            <span>▤</span>
+
+                            <strong>
+                                Каталог мероприятий
+                            </strong>
+
+                            <small>
+                                Найти интересующее событие
+                            </small>
+
+                        </button>
+
+
+                        <button
+                                type="button"
+                                data-page="Мои заявки"
+                        >
+
+                            <span>▣</span>
+
+                            <strong>
+                                Мои заявки
+                            </strong>
+
+                            <small>
+                                Проверить статус заявок
+                            </small>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 КАТАЛОГ МЕРОПРИЯТИЙ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="eventsPage"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Каталог мероприятий
+                        </h1>
+
+                        <p>
+                            Выберите мероприятие для участия
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ФИЛЬТРЫ -->
+
+                <div class="filters">
+
+                    <input
+                            type="text"
+                            id="eventSearch"
+                            placeholder="Поиск мероприятий..."
+                    >
+
+                    <select id="eventFilter">
+
+                        <option value="all">
+                            Все типы
+                        </option>
+
+                        <option value="conference">
+                            Конференции
+                        </option>
+
+                        <option value="competition">
+                            Конкурсы
+                        </option>
+
+                        <option value="seminar">
+                            Семинары
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- СПИСОК МЕРОПРИЯТИЙ -->
+
+                <div
+                        class="events-grid"
+                        id="eventsGrid"
+                >
+
+                    <p class="empty-message">
+                        Загрузка мероприятий...
+                    </p>
+
+                </div>
+
+
+                <p
+                        class="empty-message hidden"
+                        id="noEvents"
+                >
+                    По вашему запросу мероприятий не найдено.
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+                 УПРАВЛЕНИЕ МЕРОПРИЯТИЯМИ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="manageEventsPage"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Управление мероприятиями
+                        </h1>
+
+                        <p>
+                            Создание, редактирование и публикация
+                            научных мероприятий колледжа
+                        </p>
+
+                    </div>
+
+                    <button
+                            type="button"
+                            class="primary-button"
+                            id="createEventButton"
+                    >
+                        + Создать мероприятие
+                    </button>
+
+                </div>
+
+
+                <!-- СООБЩЕНИЯ -->
+
+                <div
+                        id="eventsManagerMessage"
+                        class="events-manager-message hidden"
+                        role="status"
+                        aria-live="polite"
+                ></div>
+
+
+                <!-- ФОРМА СОЗДАНИЯ И РЕДАКТИРОВАНИЯ -->
+
+                <div
+                        class="event-manager-form-card hidden"
+                        id="eventManagerFormCard"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2 id="eventManagerFormTitle">
+                                Новое мероприятие
+                            </h2>
+
+                            <p>
+                                Заполните информацию о мероприятии
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="eventManagerForm">
+
+                        <input
+                                type="hidden"
+                                id="managerEventId"
+                        >
+
+
+                        <div class="event-manager-grid">
+
+                            <div class="form-group event-manager-full">
+
+                                <label for="managerEventTitle">
+                                    Название мероприятия *
+                                </label>
+
+                                <input
+                                        type="text"
+                                        id="managerEventTitle"
+                                        maxlength="250"
+                                        placeholder="Например, Научно-практическая конференция"
+                                        required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="managerEventType">
+                                    Тип мероприятия *
+                                </label>
+
+                                <select
+                                        id="managerEventType"
+                                        required
+                                >
+
+                                    <option value="conference">
+                                        Конференция
+                                    </option>
+
+                                    <option value="competition">
+                                        Конкурс
+                                    </option>
+
+                                    <option value="seminar">
+                                        Семинар
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="managerEventFormat">
+                                    Формат проведения
+                                </label>
+
+                                <select id="managerEventFormat">
+
+                                    <option value="">
+                                        Не указан
+                                    </option>
+
+                                    <option value="Очный">
+                                        Очный
+                                    </option>
+
+                                    <option value="Дистанционный">
+                                        Дистанционный
+                                    </option>
+
+                                    <option value="Смешанный">
+                                        Смешанный
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="managerEventDate">
+                                    Дата проведения
+                                </label>
+
+                                <input
+                                        type="date"
+                                        id="managerEventDate"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="managerEventDeadline">
+                                    Последний день подачи заявок
+                                </label>
+
+                                <input
+                                        type="date"
+                                        id="managerEventDeadline"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group event-manager-full">
+
+                                <label for="managerEventDescription">
+                                    Краткое описание *
+                                </label>
+
+                                <textarea
+                                        id="managerEventDescription"
+                                        rows="3"
+                                        maxlength="1000"
+                                        placeholder="Краткая информация для карточки мероприятия"
+                                        required
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="form-group event-manager-full">
+
+                                <label for="managerEventFullDescription">
+                                    Полное описание
+                                </label>
+
+                                <textarea
+                                        id="managerEventFullDescription"
+                                        rows="6"
+                                        placeholder="Подробное описание мероприятия"
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="form-group event-manager-full">
+
+                                <label for="managerEventRequirements">
+                                    Требования к участникам
+                                </label>
+
+                                <textarea
+                                        id="managerEventRequirements"
+                                        rows="4"
+                                        placeholder="Каждое требование указывайте с новой строки"
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="form-group event-manager-full">
+
+                                <label for="managerEventStatus">
+                                    Статус мероприятия
+                                </label>
+
+                                <select id="managerEventStatus">
+
+                                    <option value="draft">
+                                        Черновик
+                                    </option>
+
+                                    <option value="published">
+                                        Опубликовано — приём заявок открыт
+                                    </option>
+
+                                    <option value="closed">
+                                        Приём заявок закрыт
+                                    </option>
+
+                                </select>
+
+                                <small>
+                                    Черновики не отображаются студентам.
+                                    Опубликованные мероприятия доступны в каталоге.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="event-manager-actions">
+
+                            <button
+                                    type="button"
+                                    class="secondary-button"
+                                    id="cancelEventManagerButton"
+                            >
+                                Отмена
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="primary-button"
+                                    id="saveEventManagerButton"
+                            >
+                                Сохранить мероприятие
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- СПИСОК МЕРОПРИЯТИЙ -->
+
+                <div class="admin-section">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                Список мероприятий
+                            </h2>
+
+                            <p>
+                                Доступные для управления мероприятия
+                            </p>
+
+                        </div>
+
+                        <button
+                                type="button"
+                                class="secondary-button"
+                                id="refreshManagedEventsButton"
+                        >
+                            ↻ Обновить
+                        </button>
+
+                    </div>
+
+
+                    <div
+                            class="managed-events-list"
+                            id="managedEventsList"
+                    >
+
+                        <p class="empty-message">
+                            Загрузка мероприятий...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ПОДРОБНОСТИ МЕРОПРИЯТИЯ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="eventDetailsPage"
+            >
+
+                <button
+                        type="button"
+                        class="back-button"
+                        id="backToEvents"
+                >
+                    ← Назад к мероприятиям
+                </button>
+
+
+                <div class="details-header">
+
+                    <span
+                            class="event-badge"
+                            id="detailType"
+                    ></span>
+
+                    <h1 id="detailTitle"></h1>
+
+                    <p id="detailDescription"></p>
+
+                </div>
+
+
+                <div class="details-info-grid">
+
+                    <div class="info-card">
+
+                        <span>
+                            Дата проведения
+                        </span>
+
+                        <strong id="detailDate"></strong>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <span>
+                            Приём заявок до
+                        </span>
+
+                        <strong id="detailDeadline"></strong>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <span>
+                            Формат проведения
+                        </span>
+
+                        <strong id="detailFormat"></strong>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <span>
+                            Статус
+                        </span>
+
+                        <strong id="detailStatus"></strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-content">
+
+                    <h2>
+                        Описание мероприятия
+                    </h2>
+
+                    <p id="detailFullDescription"></p>
+
+
+                    <h2>
+                        Требования к участникам
+                    </h2>
+
+                    <ul id="detailRequirements"></ul>
+
+                </div>
+
+
+                <button
+                        type="button"
+                        class="primary-button large-button"
+                        id="applyButton"
+                >
+                    Подать заявку
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 ПОДАЧА ЗАЯВКИ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="applicationPage"
+            >
+
+                <button
+                        type="button"
+                        class="back-button"
+                        id="backToDetails"
+                >
+                    ← Назад к мероприятию
+                </button>
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Подача заявки
+                        </h1>
+
+                        <p>
+                            Заполните информацию для участия в мероприятии
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="selected-event-info">
+
+                    <span>
+                        Выбранное мероприятие
+                    </span>
+
+                    <h3 id="applicationEventTitle"></h3>
+
+                    <p id="applicationEventDate"></p>
+
+                </div>
+
+
+                <form
+                        id="applicationForm"
+                        class="application-form"
+                >
+
+                    <input
+                            type="hidden"
+                            id="applicationEventId"
+                    >
+
+
+                    <h2>
+                        Информация об участнике
+                    </h2>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="studentName">
+                                ФИО *
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="studentName"
+                                    placeholder="Введите ФИО"
+                                    required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="studentGroup">
+                                Группа *
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="studentGroup"
+                                    placeholder="Например, ИСП-21"
+                                    required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="studentSpecialty">
+                            Специальность *
+                        </label>
+
+                        <input
+                                type="text"
+                                id="studentSpecialty"
+                                placeholder="Введите специальность"
+                                required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="studentEmail">
+                            Электронная почта *
+                        </label>
+
+                        <input
+                                type="email"
+                                id="studentEmail"
+                                placeholder="example@mail.ru"
+                                required
+                        >
+
+                    </div>
+
+
+                    <h2>
+                        Информация о работе
+                    </h2>
+
+
+                    <div class="form-group">
+
+                        <label for="workTitle">
+                            Название работы *
+                        </label>
+
+                        <input
+                                type="text"
+                                id="workTitle"
+                                placeholder="Введите название работы"
+                                required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="workDescription">
+                            Описание работы *
+                        </label>
+
+                        <textarea
+                                id="workDescription"
+                                rows="5"
+                                placeholder="Кратко опишите вашу работу"
+                                required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="supervisor">
+                            Научный руководитель
+                        </label>
+
+                        <input
+                                type="text"
+                                id="supervisor"
+                                placeholder="ФИО научного руководителя"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="workFile">
+                            Документ к работе (необязательно)
+                        </label>
+
+                        <input
+                                type="file"
+                                id="workFile"
+                                accept=".pdf,.doc,.docx"
+                        >
+
+                        <small>
+                            Допустимые форматы: PDF, DOC, DOCX.
+                            Максимальный размер — 10 МБ.
+                        </small>
+
+                    </div>
+
+
+                    <div class="consent-group">
+
+                        <input
+                                type="checkbox"
+                                id="personalDataConsent"
+                                required
+                        >
+
+                        <label for="personalDataConsent">
+                            Я согласен(на) на обработку персональных данных *
+                        </label>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                                type="button"
+                                class="secondary-button"
+                                id="cancelApplication"
+                        >
+                            Отмена
+                        </button>
+
+                        <button
+                                type="submit"
+                                class="primary-button"
+                        >
+                            Отправить заявку
+                        </button>
+
+                    </div>
+
+
+                    <p class="form-note">
+                        * — обязательные поля
+                    </p>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================
+                 МОИ ЗАЯВКИ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="myApplicationsPage"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Мои заявки
+                        </h1>
+
+                        <p>
+                            История ваших заявок на участие в мероприятиях
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                        id="applicationsList"
+                        class="applications-list"
+                ></div>
+
+            </section>
+
+
+            <!-- =================================
+                 МОЙ ПРОФИЛЬ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="profilePage"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Мой профиль
+                        </h1>
+
+                        <p>
+                            Просмотр и редактирование личных данных
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-card">
+
+                    <div class="profile-header">
+
+                        <div
+                                class="profile-avatar-large"
+                                id="profileAvatar"
+                        >
+                            П
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Личная информация
+                            </h2>
+
+                            <p>
+                                Данные вашей учётной записи
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <p
+                            id="profileLoadStatus"
+                            class="profile-load-status"
+                    >
+                        Загрузка данных профиля...
+                    </p>
+
+
+                    <form
+                            id="profileForm"
+                            class="profile-form"
+                    >
+
+                        <div class="form-group">
+
+                            <label for="profileFullName">
+                                ФИО
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="profileFullName"
+                                    placeholder="Введите ФИО"
+                                    maxlength="150"
+                                    required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="profileEmail">
+                                Электронная почта
+                            </label>
+
+                            <input
+                                    type="email"
+                                    id="profileEmail"
+                                    readonly
+                            >
+
+                            <small>
+                                Почта используется для входа в приложение.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="profileGroup">
+                                Учебная группа
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="profileGroup"
+                                    placeholder="Например, ИСП-21"
+                                    maxlength="50"
+                                    required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="profileSpecialty">
+                                Специальность
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="profileSpecialty"
+                                    placeholder="Введите специальность"
+                                    maxlength="150"
+                                    required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="profileRole">
+                                Роль в системе
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="profileRole"
+                                    readonly
+                            >
+
+                            <small>
+                                Роль назначается администрацией системы.
+                            </small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="profileDepartment">
+                                Подразделение
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="profileDepartment"
+                                    readonly
+                                    placeholder="Не указано"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="profilePosition">
+                                Должность
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="profilePosition"
+                                    readonly
+                                    placeholder="Не указана"
+                            >
+
+                        </div>
+
+
+                        <div
+                                id="profileMessage"
+                                class="profile-message hidden"
+                                role="status"
+                                aria-live="polite"
+                        ></div>
+
+
+                        <div class="profile-actions">
+
+                            <button
+                                    type="submit"
+                                    class="primary-button"
+                                    id="profileSaveButton"
+                            >
+                                Сохранить изменения
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 УВЕДОМЛЕНИЯ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="notificationsPage"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Уведомления
+                        </h1>
+
+                        <p>
+                            Информация об изменениях и событиях приложения
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="empty-state">
+
+                    <div class="empty-state-icon">
+                        ♧
+                    </div>
+
+                    <h2>
+                        Уведомлений пока нет
+                    </h2>
+
+                    <p>
+                        Здесь будут отображаться сообщения о статусах заявок,
+                        новых мероприятиях и других событиях.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ПОМОЩЬ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="helpPage"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Помощь
+                        </h1>
+
+                        <p>
+                            Инструкция по использованию «Научного навигатора»
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="help-list">
+
+                    <article class="help-card">
+
+                        <h2>
+                            Как найти мероприятие?
+                        </h2>
+
+                        <p>
+                            Откройте раздел «Мероприятия».
+                            Воспользуйтесь поиском или фильтром,
+                            чтобы найти подходящую конференцию,
+                            конкурс или семинар.
+                        </p>
+
+                    </article>
+
+
+                    <article class="help-card">
+
+                        <h2>
+                            Как подать заявку?
+                        </h2>
+
+                        <p>
+                            Выберите мероприятие, откройте его подробности,
+                            нажмите «Подать заявку», заполните форму
+                            и отправьте её.
+                        </p>
+
+                    </article>
+
+
+                    <article class="help-card">
+
+                        <h2>
+                            Как узнать статус заявки?
+                        </h2>
+
+                        <p>
+                            Перейдите в раздел «Мои заявки».
+                            Там отображается информация
+                            о рассмотрении отправленных работ.
+                        </p>
+
+                    </article>
+
+
+                    <article class="help-card">
+
+                        <h2>
+                            Как изменить личные данные?
+                        </h2>
+
+                        <p>
+                            Откройте «Мой профиль», измените доступные поля
+                            и нажмите «Сохранить изменения».
+                        </p>
+
+                    </article>
+
+
+                    <article class="help-card">
+
+                        <h2>
+                            Как восстановить пароль?
+                        </h2>
+
+                        <p>
+                            На странице входа нажмите «Забыли пароль?»,
+                            укажите свою электронную почту
+                            и перейдите по ссылке из письма.
+                        </p>
+
+                    </article>
+
+
+                    <article class="help-card">
+
+                        <h2>
+                            Как получить права преподавателя?
+                        </h2>
+
+                        <p>
+                            Для получения прав преподавателя необходимо
+                            обратиться к администрации системы.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 АДМИНИСТРИРОВАНИЕ
+            ================================== -->
+
+            <section
+                    class="page-section hidden"
+                    id="adminPage"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h1>
+                            Администрирование
+                        </h1>
+
+                        <p>
+                            Управление пользователями и заявками
+                            на получение прав преподавателя
+                        </p>
+
+                    </div>
+
+                    <button
+                            type="button"
+                            class="primary-button"
+                            id="adminRefreshButton"
+                    >
+                        ↻ Обновить данные
+                    </button>
+
+                </div>
+
+
+                <!-- СООБЩЕНИЯ АДМИНИСТРАТОРА -->
+
+                <div
+                        id="adminMessage"
+                        class="admin-message hidden"
+                        role="status"
+                        aria-live="polite"
+                ></div>
+
+
+                <!-- СТАТИСТИКА ПОЛЬЗОВАТЕЛЕЙ -->
+
+                <div class="statistics-grid admin-statistics">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            ♙
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Всего пользователей
+                            </span>
+
+                            <h2 id="adminTotalUsers">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            ♧
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Студентов
+                            </span>
+
+                            <h2 id="adminStudents">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            ▣
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Преподавателей
+                            </span>
+
+                            <h2 id="adminTeachers">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            🛡️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Администраторов
+                            </span>
+
+                            <h2 id="adminAdmins">
+                                0
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ЗАЯВКИ НА ПРАВА ПРЕПОДАВАТЕЛЯ -->
+
+                <div class="admin-section">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                Заявки на права преподавателя
+                            </h2>
+
+                            <p>
+                                Рассмотрение запросов пользователей
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                            id="adminRequestsList"
+                            class="admin-requests-list"
+                    >
+
+                        <p class="empty-message">
+                            Заявки ещё не загружены.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ -->
+
+                <div class="admin-section">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                Пользователи системы
+                            </h2>
+
+                            <p>
+                                Просмотр и редактирование учётных записей
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ПОИСК И ФИЛЬТР -->
+
+                    <div class="admin-filters">
+
+                        <input
+                                type="search"
+                                id="adminUserSearch"
+                                placeholder="Поиск по ФИО, email, группе..."
+                                aria-label="Поиск пользователей"
+                        >
+
+                        <select
+                                id="adminRoleFilter"
+                                aria-label="Фильтр по роли"
+                        >
+
+                            <option value="all">
+                                Все роли
+                            </option>
+
+                            <option value="student">
+                                Студенты
+                            </option>
+
+                            <option value="teacher">
+                                Преподаватели
+                            </option>
+
+                            <option value="admin">
+                                Администраторы
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- СПИСОК ПОЛЬЗОВАТЕЛЕЙ -->
+
+                    <div
+                            id="adminUsersList"
+                            class="admin-users-list"
+                    >
+
+                        <p class="empty-message">
+                            Пользователи ещё не загружены.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

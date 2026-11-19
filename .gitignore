@@ -1,0 +1,20 @@
+# Настройки Android Studio
+.idea/
+*.iml
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Локальные зависимости
+node_modules/
+
+# Секретные настройки
+.env
+.env.*
+
+# Резервные копии
+js/applications/applications-backup.js
+
+# Журналы
+*.log
