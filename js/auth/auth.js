@@ -29,6 +29,9 @@ import {
 
 import { updateDashboardStatistics } from "../dashboard/dashboard.js";
 
+// Отдельный модуль регистрации.
+import { initializeRegisterForm } from "./register.js";
+
 
 /* =========================================
    1. СОСТОЯНИЕ АВТОРИЗАЦИИ
@@ -244,68 +247,11 @@ async function handleLogin(event) {
 
 
 /* =========================================
-   7. РЕГИСТРАЦИЯ СТУДЕНТА
-========================================= */
-
-
-async function handlePasswordReset(event) {
-    event.preventDefault();
-
-    console.log("[PASSWORD RESET] Обработчик запущен");
-
-    clearAuthMessage();
-
-    const emailInput = $("resetEmail");
-    const email = emailInput?.value.trim();
-
-    if (!email) {
-        showAuthMessage("Введите адрес электронной почты.", "error");
-        return;
-    }
-
-    const redirectTo =
-        "https://iliakrut121-collab.github.io/nauchny-navigator/";
-
-    try {
-        setFormBusy("resetForm", true);
-
-        const { error } = await supabase.auth.resetPasswordForEmail(
-            email,
-            { redirectTo }
-        );
-
-        if (error) {
-            console.error("[PASSWORD RESET]", error);
-            showAuthMessage(
-                getErrorMessage(error),
-                "error"
-            );
-            return;
-        }
-
-        showAuthMessage(
-            "Письмо для восстановления пароля отправлено. Проверьте почту.",
-            "success"
-        );
-
-    } catch (error) {
-        console.error("[PASSWORD RESET]", error);
-
-        showAuthMessage(
-            "Не удалось отправить письмо. Попробуйте позже.",
-            "error"
-        );
-
-    } finally {
-        setFormBusy("resetForm", false);
-    }
-}
-
-/* =========================================
-   8. ВОССТАНОВЛЕНИЕ ПАРОЛЯ
+   7. ВОССТАНОВЛЕНИЕ ПАРОЛЯ
 ========================================= */
 
 async function handlePasswordReset(event) {
+
     event.preventDefault();
 
     const form = event.currentTarget;
@@ -314,7 +260,10 @@ async function handlePasswordReset(event) {
     console.log("[PASSWORD RESET] Обработчик запущен");
 
     if (!emailInput) {
-        console.error("[PASSWORD RESET] Не найдено поле #resetEmail");
+
+        console.error(
+            "[PASSWORD RESET] Не найдено поле #resetEmail"
+        );
 
         showAuthMessage(
             "Ошибка формы: не найдено поле электронной почты.",
@@ -327,12 +276,14 @@ async function handlePasswordReset(event) {
     const email = emailInput.value.trim();
 
     if (!email) {
+
         showAuthMessage(
             "Введите адрес электронной почты.",
             "error"
         );
 
         emailInput.focus();
+
         return;
     }
 
@@ -344,11 +295,19 @@ async function handlePasswordReset(event) {
         redirectTo
     });
 
-    setFormBusy(form, true, "Отправляем...");
     clearAuthMessage();
 
+    setFormBusy(
+        form,
+        true,
+        "Отправляем..."
+    );
+
     try {
-        console.log("[PASSWORD RESET] Отправляем запрос Supabase...");
+
+        console.log(
+            "[PASSWORD RESET] Отправляем запрос Supabase..."
+        );
 
         const { data, error } =
             await supabase.auth.resetPasswordForEmail(
@@ -357,17 +316,24 @@ async function handlePasswordReset(event) {
             );
 
         if (error) {
-            console.error("[PASSWORD RESET] Ошибка Supabase:", {
-                message: error.message,
-                status: error.status,
-                code: error.code,
-                name: error.name
-            });
+
+            console.error(
+                "[PASSWORD RESET] Ошибка Supabase:",
+                {
+                    message: error.message,
+                    status: error.status,
+                    code: error.code,
+                    name: error.name
+                }
+            );
 
             throw error;
         }
 
-        console.log("[PASSWORD RESET] Ответ Supabase:", data);
+        console.log(
+            "[PASSWORD RESET] Ответ Supabase:",
+            data
+        );
 
         showAuthMessage(
             "Запрос принят. Если аккаунт с этой почтой существует, проверьте входящие письма и папку «Спам».",
@@ -375,24 +341,38 @@ async function handlePasswordReset(event) {
         );
 
     } catch (error) {
-        console.error("[PASSWORD RESET] Ошибка выполнения:", {
-            message: error?.message,
-            status: error?.status,
-            code: error?.code,
-            name: error?.name
-        });
+
+        console.error(
+            "[PASSWORD RESET] Ошибка выполнения:",
+            {
+                message: error?.message,
+                status: error?.status,
+                code: error?.code,
+                name: error?.name
+            }
+        );
 
         showAuthMessage(
-            error?.message || getErrorMessage(error) || "Не удалось отправить запрос.",
+            error?.message ||
+            getErrorMessage(error) ||
+            "Не удалось отправить запрос.",
             "error"
         );
 
     } finally {
-        setFormBusy(form, false);
+
+        setFormBusy(
+            form,
+            false
+        );
+
     }
+
 }
+
+
 /* =========================================
-   9. СОХРАНЕНИЕ НОВОГО ПАРОЛЯ
+   8. СОХРАНЕНИЕ НОВОГО ПАРОЛЯ
 ========================================= */
 
 async function updatePassword(event) {
@@ -491,7 +471,10 @@ async function updatePassword(event) {
 
     } finally {
 
-        setFormBusy(form, false);
+        setFormBusy(
+            form,
+            false
+        );
 
     }
 
@@ -499,7 +482,7 @@ async function updatePassword(event) {
 
 
 /* =========================================
-   10. ВЫХОД ИЗ АККАУНТА
+   9. ВЫХОД ИЗ АККАУНТА
 ========================================= */
 
 async function handleLogout() {
@@ -535,7 +518,7 @@ async function handleLogout() {
 
 
 /* =========================================
-   11. ОБРАБОТКА СОСТОЯНИЯ АВТОРИЗАЦИИ
+   10. ОБРАБОТКА СОСТОЯНИЯ АВТОРИЗАЦИИ
 ========================================= */
 
 async function handleAuthState(eventName, session, version) {
@@ -645,40 +628,53 @@ async function handleAuthState(eventName, session, version) {
 
 
 /* =========================================
-   12. ПОДКЛЮЧЕНИЕ ФОРМ
+   11. ПОДКЛЮЧЕНИЕ ФОРМ
 ========================================= */
+
 function initializeAuthForms() {
 
+    // Форма входа.
     $("loginForm")?.addEventListener(
         "submit",
         handleLogin
     );
 
-    $("registerForm")?.addEventListener(
-        "submit",
-        handleRegister
-    );
+    // Форма регистрации подключается отдельно.
+    initializeRegisterForm();
 
+    // Форма восстановления пароля.
     const resetForm = $("resetForm");
 
     if (resetForm) {
+
         resetForm.addEventListener(
             "submit",
             handlePasswordReset
         );
 
-        console.log("[AUTH] Форма восстановления подключена.");
+        console.log(
+            "[AUTH] Форма восстановления подключена."
+        );
+
     } else {
-        console.error("[AUTH] Не найдена форма #resetForm");
+
+        console.error(
+            "[AUTH] Не найдена форма #resetForm"
+        );
+
     }
 
+    // Кнопка выхода.
     $("logoutButton")?.addEventListener(
         "click",
         handleLogout
     );
+
 }
+
+
 /* =========================================
-   13. ПРОВЕРКА СОХРАНЁННОЙ СЕССИИ
+   12. ПРОВЕРКА СОХРАНЁННОЙ СЕССИИ
 ========================================= */
 
 async function checkSession() {
@@ -716,7 +712,7 @@ async function checkSession() {
 
 
 /* =========================================
-   14. ЗАПУСК АВТОРИЗАЦИИ
+   13. ЗАПУСК АВТОРИЗАЦИИ
 ========================================= */
 
 export async function initializeAuth() {
