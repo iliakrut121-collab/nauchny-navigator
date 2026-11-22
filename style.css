@@ -26,6 +26,7 @@
 
 html {
     min-height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -51,6 +52,17 @@ button {
 .hidden,
 [hidden] {
     display: none !important;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+    max-width: 100%;
 }
 
 /* =========================================
@@ -86,7 +98,6 @@ button {
         opacity: 0;
         transform: translateY(15px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -179,7 +190,6 @@ button {
     color: white;
     font-size: 15px;
     font-weight: 600;
-    cursor: pointer;
     transition: background 0.2s, transform 0.2s;
 }
 
@@ -202,7 +212,6 @@ button {
     background: transparent;
     color: var(--primary-blue);
     font-size: 13px;
-    cursor: pointer;
 }
 
 .auth-link:hover {
@@ -282,7 +291,6 @@ button {
         opacity: 0;
         transform: translateY(8px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -435,7 +443,6 @@ button {
     border-radius: 7px;
     background: transparent;
     color: #FCA5A5;
-    cursor: pointer;
     font-size: 10px;
     transition: 0.2s;
 }
@@ -1039,7 +1046,8 @@ button {
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
     width: 100%;
     min-width: 0;
     padding: 13px 14px;
@@ -1049,10 +1057,12 @@ button {
     font-size: 12px;
     background: white;
     color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
     border-color: var(--primary-blue);
     box-shadow: 0 0 0 3px #2563EB15;
 }
@@ -1063,34 +1073,114 @@ button {
     line-height: 1.6;
 }
 
-.form-group input[type="file"] {
-    background: #F8FAFC;
-    padding: 12px;
-}
-
 .form-group small {
     font-size: 11px;
     line-height: 1.6;
     color: var(--muted);
 }
 
+/* =========================================
+   10. ДОКУМЕНТ СОГЛАСИЯ
+========================================= */
+
+.consent-document {
+    padding: 20px;
+    margin: 12px 0 22px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+}
+
+.consent-document p {
+    margin-bottom: 14px;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.consent-document h3 {
+    margin-bottom: 10px;
+    color: #172554;
+    font-size: 15px;
+}
+
+.consent-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 17px;
+    background: #2563EB;
+    color: #FFFFFF;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.consent-download:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+}
+
+.consent-download:focus-visible {
+    outline: 3px solid #93C5FD;
+    outline-offset: 3px;
+}
+
+/* Загрузка подписанного согласия */
+
+.form-group input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #F8FAFC;
+    border: 1px dashed #93C5FD;
+    border-radius: 9px;
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.form-group input[type="file"]:hover {
+    border-color: #2563EB;
+    background: #EFF6FF;
+}
+
+.form-group input[type="file"]:focus-visible {
+    outline: 3px solid #BFDBFE;
+    outline-offset: 2px;
+}
+
+/* Подтверждение согласия */
+
 .consent-group {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    margin: 25px 0;
+    margin: 22px 0;
+    padding: 15px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
 }
 
-.consent-group input {
+.consent-group input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
     margin-top: 3px;
     accent-color: var(--primary-blue);
     flex-shrink: 0;
+    cursor: pointer;
 }
 
 .consent-group label {
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    color: #475569;
+    cursor: pointer;
 }
 
 .form-actions {
@@ -1102,12 +1192,13 @@ button {
 
 .form-note {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
+    line-height: 1.6;
     margin-top: 17px;
 }
 
 /* =========================================
-   10. МОИ ЗАЯВКИ
+   11. МОИ ЗАЯВКИ
 ========================================= */
 
 .applications-list {
@@ -1151,169 +1242,7 @@ button {
 }
 
 /* =========================================
-   11. АДАПТИВНОСТЬ
-========================================= */
-
-@media (max-width: 1100px) {
-
-    .statistics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .details-info-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .events-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 800px) {
-
-    .sidebar {
-        left: -270px;
-        width: 260px;
-        min-width: 260px;
-    }
-
-    .sidebar.open {
-        left: 0;
-        box-shadow: 10px 0 30px #00000030;
-    }
-
-    .main-content {
-        margin-left: 0;
-        width: 100%;
-    }
-
-    .menu-button {
-        display: block;
-    }
-
-    .topbar {
-        padding: 0 18px;
-    }
-
-    .content-area {
-        padding: 22px 18px;
-    }
-
-    .section-heading h1 {
-        font-size: 22px;
-    }
-}
-
-@media (max-width: 600px) {
-
-    .auth-card {
-        padding: 25px 20px;
-    }
-
-    .auth-logo h1 {
-        font-size: 22px;
-    }
-
-    .welcome-block {
-        padding: 25px;
-    }
-
-    .welcome-block h1 {
-        font-size: 22px;
-    }
-
-    .welcome-icon {
-        display: none;
-    }
-
-    .statistics-grid {
-        gap: 10px;
-    }
-
-    .stat-card {
-        padding: 14px;
-        gap: 10px;
-    }
-
-    .stat-card h2 {
-        font-size: 21px;
-    }
-
-    .filters {
-        flex-direction: column;
-    }
-
-    .filters input,
-    .filters select {
-        width: 100%;
-    }
-
-    .details-header {
-        padding: 25px;
-    }
-
-    .details-header h1 {
-        font-size: 22px;
-    }
-
-    .details-info-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .application-form {
-        padding: 20px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-actions {
-        flex-direction: column-reverse;
-    }
-
-    .form-actions button {
-        width: 100%;
-    }
-
-    .quick-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .topbar-status {
-        font-size: 0;
-        gap: 0;
-    }
-
-    .sidebar-footer {
-        gap: 8px;
-    }
-
-    .logout-button {
-        padding: 7px;
-    }
-}
-
-@media (max-width: 380px) {
-
-    .details-info-grid,
-    .statistics-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .content-area {
-        padding: 18px 13px;
-    }
-
-    .topbar {
-        padding: 0 13px;
-    }
-}
-
-
-/* =========================================
-   ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ
+   12. ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ
 ========================================= */
 
 .profile-card {
@@ -1391,7 +1320,6 @@ button {
     background: #ffffff;
     color: #1e293b;
     font: inherit;
-    box-sizing: border-box;
 }
 
 .profile-form input:focus {
@@ -1445,9 +1373,8 @@ button {
     cursor: not-allowed;
 }
 
-
 /* =========================================
-   ПУСТЫЕ СОСТОЯНИЯ
+   13. ПУСТЫЕ СОСТОЯНИЯ
 ========================================= */
 
 .empty-state {
@@ -1475,9 +1402,8 @@ button {
     line-height: 1.6;
 }
 
-
 /* =========================================
-   РАЗДЕЛ ПОМОЩИ
+   14. РАЗДЕЛ ПОМОЩИ
 ========================================= */
 
 .help-list {
@@ -1505,42 +1431,8 @@ button {
     line-height: 1.7;
 }
 
-
 /* =========================================
-   АДАПТАЦИЯ ПРОФИЛЯ И ПОМОЩИ
-========================================= */
-
-@media (max-width: 700px) {
-    .profile-card {
-        padding: 18px;
-    }
-
-    .profile-header {
-        align-items: flex-start;
-    }
-
-    .profile-avatar-large {
-        width: 52px;
-        height: 52px;
-        font-size: 24px;
-    }
-
-    .help-list {
-        grid-template-columns: 1fr;
-    }
-
-    .profile-actions {
-        width: 100%;
-    }
-
-    .profile-actions button {
-        width: 100%;
-    }
-}
-
-
-/* =========================================
-   АДМИНИСТРАТИВНАЯ ПАНЕЛЬ
+   15. АДМИНИСТРАТИВНАЯ ПАНЕЛЬ
 ========================================= */
 
 .admin-statistics {
@@ -1602,7 +1494,6 @@ button {
     border-radius: 8px;
     background: #ffffff;
     color: var(--text);
-    outline: none;
 }
 
 .admin-filters input {
@@ -1690,14 +1581,6 @@ button {
     background: #ffffff;
     color: var(--text);
     font-size: 12px;
-    outline: none;
-}
-
-.admin-form-grid input:focus,
-.admin-form-grid select:focus,
-.admin-review-form textarea:focus {
-    border-color: var(--primary-blue);
-    box-shadow: 0 0 0 3px #2563EB15;
 }
 
 .admin-form-grid select:disabled {
@@ -1793,7 +1676,6 @@ button {
     color: #ffffff;
     font-size: 12px;
     font-weight: 700;
-    cursor: pointer;
 }
 
 .admin-approve-button {
@@ -1851,66 +1733,8 @@ button {
     color: #B91C1C;
 }
 
-@media (max-width: 1000px) {
-    .admin-statistics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 650px) {
-    .admin-statistics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .admin-stat-card {
-        padding: 15px;
-    }
-
-    .admin-stat-card strong {
-        font-size: 23px;
-    }
-
-    .admin-filters {
-        flex-direction: column;
-    }
-
-    .admin-filters input,
-    .admin-filters select {
-        width: 100%;
-    }
-
-    .admin-form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-user-heading,
-    .admin-request-heading {
-        flex-direction: column;
-    }
-
-    .admin-user-footer {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .admin-user-footer button {
-        width: 100%;
-    }
-
-    .admin-review-actions {
-        flex-direction: column;
-    }
-
-    .admin-review-actions button {
-        width: 100%;
-    }
-}
-
-
-
 /* =========================================
-   УПРАВЛЕНИЕ МЕРОПРИЯТИЯМИ
+   16. УПРАВЛЕНИЕ МЕРОПРИЯТИЯМИ
 ========================================= */
 
 .event-manager-form-card {
@@ -1958,7 +1782,6 @@ button {
     border-radius: 10px;
     background: #ffffff;
     color: #1e293b;
-    font: inherit;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -2082,7 +1905,6 @@ button {
     color: #be123c;
     font: inherit;
     font-weight: 600;
-    cursor: pointer;
     transition: background 0.2s, border-color 0.2s;
 }
 
@@ -2101,13 +1923,60 @@ button {
     cursor: wait;
 }
 
-
 /* =========================================
-   АДАПТИВНОСТЬ
+   17. АДАПТИВНОСТЬ
 ========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
+    .statistics-grid,
+    .admin-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
+    .details-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        left: -270px;
+        width: 260px;
+        min-width: 260px;
+    }
+
+    .sidebar.open {
+        left: 0;
+        box-shadow: 10px 0 30px #00000030;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .content-area {
+        padding: 22px 18px;
+    }
+
+    .section-heading h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
     .event-manager-form-card {
         padding: 18px;
     }
@@ -2137,5 +2006,204 @@ button {
     .event-manager-actions button {
         width: 100%;
     }
+}
 
+@media (max-width: 700px) {
+    .profile-card {
+        padding: 18px;
+    }
+
+    .profile-header {
+        align-items: flex-start;
+    }
+
+    .profile-avatar-large {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .help-list {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-actions {
+        width: 100%;
+    }
+
+    .profile-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        padding: 15px;
+    }
+
+    .admin-stat-card strong {
+        font-size: 23px;
+    }
+
+    .admin-filters {
+        flex-direction: column;
+    }
+
+    .admin-filters input,
+    .admin-filters select {
+        width: 100%;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-user-heading,
+    .admin-request-heading {
+        flex-direction: column;
+    }
+
+    .admin-user-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-user-footer button {
+        width: 100%;
+    }
+
+    .admin-review-actions {
+        flex-direction: column;
+    }
+
+    .admin-review-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-logo h1 {
+        font-size: 22px;
+    }
+
+    .welcome-block {
+        padding: 25px;
+    }
+
+    .welcome-block h1 {
+        font-size: 22px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .statistics-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    .details-header {
+        padding: 25px;
+    }
+
+    .details-header h1 {
+        font-size: 22px;
+    }
+
+    .details-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .application-form {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar-status {
+        font-size: 0;
+        gap: 0;
+    }
+
+    .sidebar-footer {
+        gap: 8px;
+    }
+
+    .logout-button {
+        padding: 7px;
+    }
+
+    .consent-document {
+        padding: 14px;
+    }
+
+    .consent-download {
+        width: 100%;
+        text-align: center;
+    }
+
+    .consent-group {
+        padding: 12px;
+    }
+
+    .form-group input[type="file"] {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .details-info-grid,
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-area {
+        padding: 18px 13px;
+    }
+
+    .topbar {
+        padding: 0 13px;
+    }
 }

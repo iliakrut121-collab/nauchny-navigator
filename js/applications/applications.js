@@ -26,12 +26,13 @@ const STORAGE_BUCKET = "application-files";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
-const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx"];
+const ALLOWED_EXTENSIONS = ["pdf", "jpg", "jpeg", "png"];
 
 const MIME_TYPES = {
     pdf: "application/pdf",
-    doc: "application/msword",
-    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png"
 };
 
 const STATUS_LABELS = {
@@ -143,14 +144,33 @@ function sanitizeFileName(fileName) {
 }
 
 
+function isValidEmail(email) {
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+
+function isValidPhone(phone) {
+
+    const digits = phone.replace(/\D/g, "");
+
+    return digits.length >= 6 && digits.length <= 15;
+}
+
+
 /* =========================================
-   3. ПРОВЕРКА ДОКУМЕНТА
+   3. ПРОВЕРКА СОГЛАСИЯ
 ========================================= */
 
 export function validateWorkFile(file) {
 
     if (!file) {
-        return true;
+
+        alert(
+            "Необходимо прикрепить подписанное согласие на обработку персональных данных."
+        );
+
+        return false;
     }
 
     const extension = file.name
@@ -161,7 +181,7 @@ export function validateWorkFile(file) {
     if (!ALLOWED_EXTENSIONS.includes(extension)) {
 
         alert(
-            "Можно прикреплять только документы PDF, DOC и DOCX."
+            "Можно прикреплять только PDF, JPG, JPEG и PNG."
         );
 
         return false;
@@ -170,7 +190,7 @@ export function validateWorkFile(file) {
     if (file.size > MAX_FILE_SIZE) {
 
         alert(
-            "Размер документа не должен превышать 10 МБ."
+            "Размер согласия не должен превышать 10 МБ."
         );
 
         return false;
@@ -178,7 +198,7 @@ export function validateWorkFile(file) {
 
     if (file.size === 0) {
 
-        alert("Выбранный документ пустой.");
+        alert("Выбранный файл пустой.");
 
         return false;
     }
@@ -197,11 +217,10 @@ function createApplicationData(file) {
 
     const studentId = currentUser.id;
 
-    const filePath = file
-        ? studentId + "/" +
-          applicationId + "/" +
-          sanitizeFileName(file.name)
-        : null;
+    const filePath =
+        studentId + "/" +
+        applicationId + "/" +
+        sanitizeFileName(file.name);
 
     return {
 
@@ -219,11 +238,21 @@ function createApplicationData(file) {
 
         student_email: getFieldValue("studentEmail"),
 
+        student_education_place: getFieldValue("studentEducationPlace"),
+
+        student_phone: getFieldValue("studentPhone"),
+
+        student_course: getFieldValue("studentCourse"),
+
         work_title: getFieldValue("workTitle"),
 
         work_description: getFieldValue("workDescription"),
 
         supervisor: getFieldValue("supervisor"),
+
+        supervisor_email: getFieldValue("supervisorEmail"),
+
+        supervisor_position: getFieldValue("supervisorPosition"),
 
         status: "pending",
 
@@ -231,9 +260,9 @@ function createApplicationData(file) {
 
         file_path: filePath,
 
-        file_name: file?.name || null,
+        file_name: file.name,
 
-        file_size: file?.size || null
+        file_size: file.size
 
     };
 }
@@ -261,13 +290,74 @@ function validateApplication(application) {
         return false;
     }
 
-    if (
-        !application.student_group ||
-        !application.student_specialty ||
-        !application.student_email
-    ) {
+    if (!application.student_group) {
 
-        alert("Заполните все поля с данными участника.");
+        alert("Укажите учебную группу.");
+
+        $("studentGroup")?.focus();
+
+        return false;
+    }
+
+    if (!application.student_specialty) {
+
+        alert("Укажите специальность.");
+
+        $("studentSpecialty")?.focus();
+
+        return false;
+    }
+
+    if (!application.student_course) {
+
+        alert("Укажите курс обучения.");
+
+        $("studentCourse")?.focus();
+
+        return false;
+    }
+
+    if (!application.student_education_place) {
+
+        alert("Укажите место обучения.");
+
+        $("studentEducationPlace")?.focus();
+
+        return false;
+    }
+
+    if (!application.student_email) {
+
+        alert("Укажите электронную почту участника.");
+
+        $("studentEmail")?.focus();
+
+        return false;
+    }
+
+    if (!isValidEmail(application.student_email)) {
+
+        alert("Укажите корректную электронную почту участника.");
+
+        $("studentEmail")?.focus();
+
+        return false;
+    }
+
+    if (!application.student_phone) {
+
+        alert("Укажите телефон участника.");
+
+        $("studentPhone")?.focus();
+
+        return false;
+    }
+
+    if (!isValidPhone(application.student_phone)) {
+
+        alert("Проверьте правильность номера телефона.");
+
+        $("studentPhone")?.focus();
 
         return false;
     }
@@ -290,6 +380,42 @@ function validateApplication(application) {
         return false;
     }
 
+    if (!application.supervisor) {
+
+        alert("Укажите ФИО научного руководителя.");
+
+        $("supervisor")?.focus();
+
+        return false;
+    }
+
+    if (!application.supervisor_email) {
+
+        alert("Укажите электронную почту научного руководителя.");
+
+        $("supervisorEmail")?.focus();
+
+        return false;
+    }
+
+    if (!isValidEmail(application.supervisor_email)) {
+
+        alert("Укажите корректную электронную почту научного руководителя.");
+
+        $("supervisorEmail")?.focus();
+
+        return false;
+    }
+
+    if (!application.supervisor_position) {
+
+        alert("Укажите должность научного руководителя.");
+
+        $("supervisorPosition")?.focus();
+
+        return false;
+    }
+
     if (!$("personalDataConsent")?.checked) {
 
         alert(
@@ -304,7 +430,7 @@ function validateApplication(application) {
 
 
 /* =========================================
-   6. ЗАГРУЗКА ДОКУМЕНТА
+   6. ЗАГРУЗКА СОГЛАСИЯ В SUPABASE STORAGE
 ========================================= */
 
 async function uploadApplicationFile(file, filePath) {
@@ -315,7 +441,7 @@ async function uploadApplicationFile(file, filePath) {
         .toLowerCase();
 
     const contentType =
-        file.type || MIME_TYPES[extension];
+        MIME_TYPES[extension];
 
     const { data, error } = await supabase
         .storage
@@ -339,7 +465,33 @@ async function uploadApplicationFile(file, filePath) {
 
 
 /* =========================================
-   7. ПОДАЧА НОВОЙ ЗАЯВКИ
+   7. УДАЛЕНИЕ ФАЙЛА ИЗ STORAGE
+========================================= */
+
+async function removeApplicationFile(filePath) {
+
+    if (!filePath) {
+        return;
+    }
+
+    const { error } = await supabase
+        .storage
+        .from(STORAGE_BUCKET)
+        .remove([filePath]);
+
+    if (error) {
+
+        console.warn(
+            "Не удалось удалить файл из Storage:",
+            error
+        );
+
+    }
+}
+
+
+/* =========================================
+   8. ПОДАЧА НОВОЙ ЗАЯВКИ
 ========================================= */
 
 async function handleApplicationSubmit(event) {
@@ -367,7 +519,9 @@ async function handleApplicationSubmit(event) {
     const form = $("applicationForm");
 
     if (!form) {
+
         console.error("Форма подачи заявки не найдена.");
+
         return;
     }
 
@@ -376,6 +530,8 @@ async function handleApplicationSubmit(event) {
     );
 
     const file = $("workFile")?.files?.[0] || null;
+
+    // Согласие обязательно.
 
     if (!validateWorkFile(file)) {
         return;
@@ -395,9 +551,26 @@ async function handleApplicationSubmit(event) {
 
     }
 
+    let uploadedFilePath = null;
+
     try {
 
-        // Сначала создаём заявку в базе.
+        /*
+         * Сначала загружаем подписанное согласие.
+         */
+
+        await uploadApplicationFile(
+            file,
+            application.file_path
+        );
+
+        uploadedFilePath = application.file_path;
+
+
+        /*
+         * Только после успешной загрузки файла
+         * создаём заявку в базе данных.
+         */
 
         const { error: insertError } = await supabase
             .from("applications")
@@ -407,30 +580,10 @@ async function handleApplicationSubmit(event) {
             throw insertError;
         }
 
-        // Если выбран документ, загружаем его.
 
-        let fileUploaded = true;
-
-        if (file && application.file_path) {
-
-            try {
-
-                await uploadApplicationFile(
-                    file,
-                    application.file_path
-                );
-
-            } catch (uploadError) {
-
-                fileUploaded = false;
-
-                console.error(
-                    "Ошибка загрузки документа:",
-                    uploadError
-                );
-
-            }
-        }
+        /*
+         * Заявка и согласие успешно сохранены.
+         */
 
         form.reset();
 
@@ -444,19 +597,10 @@ async function handleApplicationSubmit(event) {
 
         await renderApplications();
 
-        if (fileUploaded) {
-
-            alert(
-                "Заявка успешно отправлена!"
-            );
-
-        } else {
-
-            alert(
-                "Заявка сохранена, но документ загрузить не удалось."
-            );
-
-        }
+        alert(
+            "Заявка успешно отправлена!\n\n" +
+            "Подписанное согласие на обработку персональных данных прикреплено."
+        );
 
     } catch (error) {
 
@@ -464,6 +608,20 @@ async function handleApplicationSubmit(event) {
             "Ошибка подачи заявки:",
             error
         );
+
+
+        /*
+         * Если файл загрузился, но заявка
+         * не создалась, удаляем файл.
+         */
+
+        if (uploadedFilePath) {
+
+            await removeApplicationFile(
+                uploadedFilePath
+            );
+
+        }
 
         alert(
             "Не удалось отправить заявку.\n\n" +
@@ -485,14 +643,14 @@ async function handleApplicationSubmit(event) {
 
 
 /* =========================================
-   8. СКАЧИВАНИЕ ДОКУМЕНТА
+   9. СКАЧИВАНИЕ СОГЛАСИЯ
 ========================================= */
 
 async function downloadApplicationFile(filePath) {
 
     if (!filePath) {
 
-        alert("Документ не прикреплён.");
+        alert("Согласие не прикреплено.");
 
         return;
     }
@@ -525,12 +683,12 @@ async function downloadApplicationFile(filePath) {
     } catch (error) {
 
         console.error(
-            "Ошибка скачивания документа:",
+            "Ошибка скачивания согласия:",
             error
         );
 
         alert(
-            "Не удалось открыть документ. Возможно, файл ещё не загружен или у вас нет доступа."
+            "Не удалось открыть согласие. Возможно, файл ещё не загружен или у вас нет доступа."
         );
 
     }
@@ -539,7 +697,7 @@ async function downloadApplicationFile(filePath) {
 
 
 /* =========================================
-   9. РАССМОТРЕНИЕ ЗАЯВКИ
+   10. РАССМОТРЕНИЕ ЗАЯВКИ
 ========================================= */
 
 async function reviewApplication(
@@ -625,7 +783,7 @@ async function reviewApplication(
 
 
 /* =========================================
-   10. ПАНЕЛЬ РАССМОТРЕНИЯ
+   11. ПАНЕЛЬ РАССМОТРЕНИЯ
 ========================================= */
 
 function createReviewPanel(application) {
@@ -674,13 +832,15 @@ function createReviewPanel(application) {
 
             button.disabled = true;
 
-            await reviewApplication(
+            const success = await reviewApplication(
                 application.id,
                 action.status,
                 commentField.value
             );
 
-            button.disabled = false;
+            if (!success) {
+                button.disabled = false;
+            }
 
         });
 
@@ -699,7 +859,7 @@ function createReviewPanel(application) {
 
 
 /* =========================================
-   11. РЕДАКТИРОВАНИЕ ЗАЯВКИ СТУДЕНТОМ
+   12. РЕДАКТИРОВАНИЕ ЗАЯВКИ СТУДЕНТОМ
 ========================================= */
 
 function createRevisionEditor(application) {
@@ -711,6 +871,7 @@ function createRevisionEditor(application) {
     const heading = document.createElement("h4");
 
     heading.textContent = "Исправление работы";
+
 
     const titleLabel = document.createElement("label");
 
@@ -761,13 +922,15 @@ function createRevisionEditor(application) {
 
     const fileLabel = document.createElement("label");
 
-    fileLabel.textContent = "Новый документ (необязательно)";
+    fileLabel.textContent =
+        "Новое подписанное согласие (необязательно)";
 
     const fileInput = document.createElement("input");
 
     fileInput.type = "file";
 
-    fileInput.accept = ".pdf,.doc,.docx";
+    fileInput.accept =
+        ".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png";
 
     fileLabel.appendChild(fileInput);
 
@@ -775,9 +938,9 @@ function createRevisionEditor(application) {
     const fileHint = document.createElement("small");
 
     fileHint.textContent = application.file_name
-        ? "Текущий документ: " + application.file_name +
-          ". Если новый файл не выбрать, прежний останется."
-        : "Можно оставить заявку без документа или прикрепить новый.";
+        ? "Текущее согласие: " + application.file_name +
+          ". Если новый файл не выбрать, прежнее согласие останется."
+        : "При необходимости прикрепите новое подписанное согласие.";
 
 
     const actions = document.createElement("div");
@@ -847,7 +1010,7 @@ function createRevisionEditor(application) {
             return;
         }
 
-        if (!validateWorkFile(file)) {
+        if (file && !validateWorkFile(file)) {
             return;
         }
 
@@ -862,10 +1025,8 @@ function createRevisionEditor(application) {
         try {
 
             /*
-             * Если выбран новый документ,
+             * Если выбрано новое согласие,
              * сначала загружаем его в Storage.
-             *
-             * Предыдущий документ пока не удаляем.
              */
 
             if (file) {
@@ -885,10 +1046,8 @@ function createRevisionEditor(application) {
 
 
             /*
-             * Вызываем защищённую RPC-функцию.
-             *
-             * Она проверяет владельца заявки,
-             * роль студента и статус revision_required.
+             * Используем существующую RPC-функцию.
+             * Её параметры не изменяем.
              */
 
             const { error } = await supabase.rpc(
@@ -918,8 +1077,8 @@ function createRevisionEditor(application) {
 
 
             /*
-             * Если новая заявка обновилась успешно,
-             * удаляем предыдущий документ.
+             * После успешного обновления заявки
+             * удаляем старое согласие, если оно заменено.
              */
 
             if (
@@ -928,19 +1087,9 @@ function createRevisionEditor(application) {
                 application.file_path !== uploadedFilePath
             ) {
 
-                const { error: deleteError } = await supabase
-                    .storage
-                    .from(STORAGE_BUCKET)
-                    .remove([application.file_path]);
-
-                if (deleteError) {
-
-                    console.warn(
-                        "Новый документ сохранён, но старый не удалось удалить:",
-                        deleteError
-                    );
-
-                }
+                await removeApplicationFile(
+                    application.file_path
+                );
 
             }
 
@@ -965,26 +1114,16 @@ function createRevisionEditor(application) {
 
 
             /*
-             * Если новый файл был загружен,
-             * но RPC завершился ошибкой,
-             * удаляем ненужный загруженный файл.
+             * Если новый файл загрузился,
+             * но обновление заявки не удалось,
+             * удаляем временный файл.
              */
 
             if (uploadedFilePath) {
 
-                const { error: cleanupError } = await supabase
-                    .storage
-                    .from(STORAGE_BUCKET)
-                    .remove([uploadedFilePath]);
-
-                if (cleanupError) {
-
-                    console.warn(
-                        "Не удалось удалить временный документ:",
-                        cleanupError
-                    );
-
-                }
+                await removeApplicationFile(
+                    uploadedFilePath
+                );
 
             }
 
@@ -1008,7 +1147,7 @@ function createRevisionEditor(application) {
 
 
 /* =========================================
-   12. КАРТОЧКА ЗАЯВКИ
+   13. КАРТОЧКА ЗАЯВКИ
 ========================================= */
 
 function createApplicationCard(application) {
@@ -1045,14 +1184,39 @@ function createApplicationCard(application) {
         application.student_specialty
     );
 
+    const course = createInfoElement(
+        "Курс",
+        application.student_course
+    );
+
+    const educationPlace = createInfoElement(
+        "Место обучения",
+        application.student_education_place
+    );
+
     const email = createInfoElement(
-        "Электронная почта",
+        "Электронная почта участника",
         application.student_email
     );
 
+    const phone = createInfoElement(
+        "Телефон участника",
+        application.student_phone
+    );
+
     const supervisor = createInfoElement(
-        "Руководитель",
+        "Научный руководитель",
         application.supervisor
+    );
+
+    const supervisorEmail = createInfoElement(
+        "Электронная почта руководителя",
+        application.supervisor_email
+    );
+
+    const supervisorPosition = createInfoElement(
+        "Должность руководителя",
+        application.supervisor_position
     );
 
 
@@ -1088,8 +1252,13 @@ function createApplicationCard(application) {
         student,
         group,
         specialty,
+        course,
+        educationPlace,
         email,
+        phone,
         supervisor,
+        supervisorEmail,
+        supervisorPosition,
         descriptionTitle,
         description,
         date,
@@ -1097,7 +1266,10 @@ function createApplicationCard(application) {
     );
 
 
-    // Документ
+    /*
+     * Подписанное согласие на обработку
+     * персональных данных.
+     */
 
     if (application.file_path) {
 
@@ -1108,14 +1280,14 @@ function createApplicationCard(application) {
         const fileName = document.createElement("p");
 
         fileName.textContent =
-            "Документ: " +
+            "Подписанное согласие: " +
             (application.file_name || "Прикреплённый файл");
 
         const downloadButton = document.createElement("button");
 
         downloadButton.type = "button";
 
-        downloadButton.textContent = "Скачать документ";
+        downloadButton.textContent = "Скачать согласие";
 
         downloadButton.addEventListener("click", () => {
 
@@ -1136,8 +1308,8 @@ function createApplicationCard(application) {
 
         card.appendChild(
             createInfoElement(
-                "Документ",
-                "Не прикреплён"
+                "Подписанное согласие",
+                "Не прикреплено"
             )
         );
 
@@ -1226,7 +1398,7 @@ function createApplicationCard(application) {
 
 
 /* =========================================
-   13. ЗАГРУЗКА ЗАЯВОК ИЗ SUPABASE
+   14. ЗАГРУЗКА ЗАЯВОК ИЗ SUPABASE
 ========================================= */
 
 export async function renderApplications() {
@@ -1278,6 +1450,11 @@ export async function renderApplications() {
                 student_group,
                 student_specialty,
                 student_email,
+                student_education_place,
+                student_phone,
+                student_course,
+                supervisor_email,
+                supervisor_position,
                 work_title,
                 work_description,
                 supervisor,
@@ -1391,7 +1568,7 @@ export async function renderApplications() {
 
 
 /* =========================================
-   14. ДИНАМИЧЕСКОЕ НАЗВАНИЕ РАЗДЕЛА
+   15. ДИНАМИЧЕСКОЕ НАЗВАНИЕ РАЗДЕЛА
 ========================================= */
 
 export function refreshApplicationsAccess() {
@@ -1439,7 +1616,7 @@ export function refreshApplicationsAccess() {
             } else {
 
                 menuButton.appendChild(
-                    document.createTextNode(title)
+                    document.createTextNode(" " + title)
                 );
 
             }
@@ -1464,7 +1641,7 @@ export function refreshApplicationsAccess() {
 
 
 /* =========================================
-   15. ИНИЦИАЛИЗАЦИЯ
+   16. ИНИЦИАЛИЗАЦИЯ
 ========================================= */
 
 export function initializeApplications() {
